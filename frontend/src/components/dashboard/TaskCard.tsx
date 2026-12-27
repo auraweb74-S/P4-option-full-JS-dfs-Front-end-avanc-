@@ -32,8 +32,8 @@ export default function TaskCard({
     return (
         <article
             className={`flex items-start gap-4 rounded-lg border border-outline bg-surface p-5 ${compact
-                    ? "flex-col"
-                    : "flex-wrap justify-between"
+                ? "flex-col"
+                : "flex-wrap justify-between"
                 }`}
         >
             <div className="space-y-2">

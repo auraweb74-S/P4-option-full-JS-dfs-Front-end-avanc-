@@ -21,10 +21,41 @@ export default function Modal({
   useEffect(() => {
     const dialog = dialogRef.current;
 
-    dialog?.showModal();
+    if (!dialog) return;
+
+    const openedUrl = new URL(window.location.href);
+
+    dialog.showModal();
 
     return () => {
-      dialog?.close();
+      dialog.close();
+
+      // Attend la mise à jour du DOM avant de restaurer le focus.
+      requestAnimationFrame(() => {
+        if (
+          window.location.pathname !== openedUrl.pathname ||
+          window.location.href === openedUrl.href ||
+          document.querySelector("dialog[open]")
+        ) {
+          return;
+        }
+
+        // Recherche le lien ayant ouvert la modale.
+        const trigger = Array.from(
+          document.querySelectorAll<HTMLAnchorElement>("a[href]")
+        ).find(
+          (link) =>
+            link.href === openedUrl.href &&
+            link.getClientRects().length > 0
+        );
+
+        // Si le lien a disparu (suppression de tâche, par exemple),
+        // le focus revient sur le contenu principal.
+        const target =
+          trigger ?? document.getElementById("main-content");
+
+        target?.focus();
+      });
     };
   }, []);
 

@@ -21,9 +21,12 @@ export default function AppHeader({ user }: AppHeaderProps) {
 
   return (
     <header className="border-b border-outline bg-surface">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 px-4 py-4 sm:px-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:py-5">
 
-        <Link href="/dashboard">
+        <Link
+          href="/dashboard"
+          className="col-span-2 w-fit md:col-span-1"
+        >
           <Image
             src="/images/logo.svg"
             alt="Abricot.co — Accueil"
@@ -35,7 +38,7 @@ export default function AppHeader({ user }: AppHeaderProps) {
 
         <nav
           aria-label="Navigation principale"
-          className="flex flex-wrap gap-3"
+          className="flex min-w-0 flex-wrap gap-2 md:justify-center md:gap-3"
         >
           {navigation.map(({ href, label }) => {
             const isActive =
@@ -46,11 +49,10 @@ export default function AppHeader({ user }: AppHeaderProps) {
                 key={href}
                 href={href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-md px-4 py-3 text-sm font-medium ${
-                  isActive
-                    ? "bg-ink text-white"
-                    : "text-abricot-link hover:bg-abricot-light"
-                }`}
+                className={`rounded-md px-4 py-3 text-sm font-medium ${isActive
+                  ? "bg-ink text-white"
+                  : "text-abricot-link hover:bg-abricot-light"
+                  }`}
               >
                 {label}
               </Link>
@@ -58,7 +60,16 @@ export default function AppHeader({ user }: AppHeaderProps) {
           })}
         </nav>
 
-        <details className="relative">
+        <details
+          className="relative justify-self-end"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && event.currentTarget.open) {
+              event.preventDefault();
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
           <summary
             aria-label="Menu utilisateur"
             className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full bg-abricot-light font-semibold text-abricot-link"
