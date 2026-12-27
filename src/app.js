@@ -27,6 +27,31 @@ app.use(express.json({ limit: "1mb" }));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs, { customSiteTitle: "API Abricot.co" }));
 app.get("/api-docs.json", (req, res) => res.json(specs));
 
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     tags: [Maintenance]
+ *     summary: Vérifier la disponibilité de l'API
+ *     security: []
+ *     responses:
+ *       200:
+ *         description: API disponible
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: API en ligne
+ *                 timestamp:
+ *                   type: string
+ *                   format: date-time
+ */
 app.get("/health", (req, res) => {
   res.json({ success: true, message: "API en ligne", timestamp: new Date().toISOString() });
 });
