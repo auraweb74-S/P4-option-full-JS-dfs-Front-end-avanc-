@@ -60,7 +60,6 @@ export default function TaskCard({
                 </span>
 
                 <Link
-                    prefetch={false}
                     href={dashboardFilters
                         ? buildDashboardHref(dashboardFilters, task.id)
                         : `/projects/${task.projectId}?taskId=${task.id}`}
