@@ -44,13 +44,14 @@ Ce projet complète le starter back-end Full JS fourni par OpenClassrooms et int
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/auraweb74-S/P4-option-full-JS-dfs-Front-end-avanc-.git abricot
+git clone https://github.com/auraweb74-S/abricot.co.git abricot
 cd abricot
 ```
 
 ### 2. Configurer le back-end
 
 ```bash
+cd backend
 cp .env.example .env
 npm ci
 ```
@@ -75,9 +76,10 @@ Cette commande génère le client Prisma, applique les migrations et initialise 
 
 ### 3. Démarrer Mailpit
 
-Depuis la racine du dépôt :
+Depuis le dossier backend, revenir à la racine :
 
 ```bash
+cd ..
 docker compose up -d mailpit
 ```
 
@@ -86,12 +88,13 @@ Mailpit permet de consulter les e-mails de réinitialisation de mot de passe san
 ### 4. Démarrer l'API
 
 ```bash
+cd backend
 npm run dev
 ```
 
 ### 5. Configurer et démarrer le front-end
 
-Dans un second terminal :
+Dans un second terminal, depuis la racine du dépôt :
 
 ```bash
 cd frontend
@@ -164,34 +167,43 @@ Cette séparation permet de développer et de maintenir indépendamment les deux
 
 ```text
 abricot/
-├── frontend/
+├── backend/
 │   ├── src/
-│   │   ├── actions/          # Server Actions
-│   │   ├── app/              # Pages et layouts Next.js
-│   │   ├── components/       # Composants React
-│   │   ├── lib/              # Communication API et fonctions utilitaires
-│   │   └── types/            # Types TypeScript
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── lib/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── index.js
+│   ├── prisma/
+│   │   ├── migrations/
+│   │   └── schema.prisma
+│   ├── scripts/
+│   │   └── seed.js
+│   ├── api.http
+│   ├── .env.example
+│   ├── eslint.config.js
+│   ├── nodemon.json
 │   ├── package.json
-│   └── .env.example
-├── prisma/
-│   ├── migrations/
-│   └── schema.prisma
-├── scripts/
-│   └── seed.js
-├── src/
-│   ├── config/            # Configuration Swagger
-│   ├── controllers/       # Logique métier des endpoints
-│   ├── lib/               # Client Prisma
-│   ├── middleware/        # Authentification et contrôle d'accès
-│   ├── routes/            # Routes REST et annotations OpenAPI
-│   ├── services/          # Services externes
-│   ├── utils/             # Validation, permissions et tri
-│   ├── app.js
-│   └── index.js
-├── api.http
+│   └── package-lock.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── actions/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── lib/
+│   │   └── types/
+│   ├── .env.example
+│   ├── package.json
+│   └── package-lock.json
+├── .editorconfig
+├── .gitignore
 ├── compose.yaml
-├── .env.example
-└── package.json
+└── README.md
 ```
 
 ## Modèle de données
@@ -328,7 +340,7 @@ La configuration actuelle est destinée au développement local. Un déploiement
 
 ## Tests et qualité
 
-Le fichier `api.http` contient les scénarios de tests manuels de l'API, exécutables avec l'extension REST Client de VS Code.
+Le fichier `backend/api.http` contient les scénarios de tests manuels de l'API, exécutables avec l'extension REST Client de VS Code.
 
 Ils couvrent notamment :
 
@@ -340,19 +352,24 @@ Ils couvrent notamment :
 - Réinitialisation du mot de passe.
 - Gestion des membres des projets.
 
-Après une nouvelle initialisation de la base, adapter les identifiants `projectId` et `otherProjectId` du fichier `api.http` aux identifiants des projets générés par le seed.
+Après une nouvelle initialisation de la base, adapter les identifiants `projectId` et `otherProjectId` du fichier `backend/api.http` aux identifiants des projets générés par le seed.
 
 Exécuter les connexions avant les requêtes authentifiées, puis suivre l'ordre des scénarios.
 
 ### Vérifications du back-end
 
+Depuis la racine :
+
 ```bash
+cd backend
 npm run lint
 npx prisma validate
 npm audit --omit=dev
 ```
 
 ### Vérifications du front-end
+
+Depuis la racine :
 
 ```bash
 cd frontend
@@ -362,10 +379,10 @@ npm run build
 npm audit --omit=dev
 ```
 
-### État de l'audit des dépendances au 21 décembre 2026
+### État des audits de dépendances
 
-- Front-end : aucune vulnérabilité signalée par l'audit hors dépendances de développement.
-- Back-end : 7 vulnérabilités signalées, dont 4 élevées et 3 modérées.
+- Front-end (21 décembre 2026) : aucune vulnérabilité signalée par l'audit hors dépendances de développement.
+- Back-end (28 décembre 2026) : 7 vulnérabilités signalées, dont 4 élevées et 3 modérées.
 
 Les vulnérabilités résiduelles concernent notamment des dépendances transitives liées à Prisma et Swagger.
 
@@ -388,12 +405,27 @@ Les messages de commit suivent la convention Conventional Commits.
 
 La revue de la pull request initiale fournie par OpenClassrooms est disponible ici :
 
-[PR #2 — Revue de la lecture des tâches](https://github.com/auraweb74-S/P4-option-full-JS-dfs-Front-end-avanc-/pull/2)
+[PR #2 — Revue de la lecture des tâches](https://github.com/auraweb74-S/abricot.co/pull/2)
+
+## Résultats de la recette finale
+
+- Recette fonctionnelle : 49 vérifications front-end validées.
+- Responsive : 8 vérifications validées.
+- Recette manuelle de l'API validée.
+- Navigation clavier et gestion du focus vérifiées.
+- Lighthouse desktop : 100/100 dans les quatre catégories.
+- Lighthouse mobile : performances jusqu'à 89/100.
+- WAVE : aucune erreur ni erreur de contraste détectée
+  sur les pages auditées.
+- ESLint, TypeScript, build Next.js et validation Prisma réussis.
+
+Ces résultats correspondent aux mesures et tests réalisés en local.
+Les audits automatisés ne garantissent pas une conformité WCAG complète.
 
 ## Perspectives et limites
 
 - Finalisation de l'audit WCAG 2.1 AA.
-- Mesures Lighthouse et vérification des performances.
+- Suivi des performances dans des conditions reproductibles.
 - Analyse et correction des vulnérabilités résiduelles.
 - Validation de l'installation depuis un clone vierge.
 - Automatisation des tests unitaires, d'intégration et end-to-end.
